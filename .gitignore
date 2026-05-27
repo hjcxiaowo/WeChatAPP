@@ -4,6 +4,8 @@ unpackage/
 
 # 本机环境（勿提交私网/穿透地址）
 config/env.local.js
+config/appsettings.local.js
+config/appsettings.prod.js
 .env
 .env.*
 
