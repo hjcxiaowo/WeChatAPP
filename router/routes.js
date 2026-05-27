@@ -1,0 +1,30 @@
+export const ROUTES = {
+	home: '/pages/home/index',
+	news: '/pages/news/index',
+	mine: '/pages/mine/index',
+	login: '/pages/auth/login',
+	authRegister: '/pages/auth/register',
+	authSetPassword: '/pages/auth/set-password',
+	authChangePassword: '/pages/auth/change-password',
+	search: '/pages/search/index',
+	searchCity: '/pages/search/city',
+	hotelList: '/pages/hotel/list',
+	hotelDetail: '/pages/hotel/detail',
+	hotelRooms: '/pages/pkg-hotel/rooms',
+	bookingGuest: '/pages/booking/guest',
+	bookingContact: '/pages/booking/contact',
+	bookingPayment: '/pages/booking/payment',
+	bookingResult: '/pages/booking/result',
+	newsDetail: '/pages/news/detail',
+	legalUser: '/pages/legal/user-agreement',
+	legalPrivacy: '/pages/legal/privacy',
+	orderList: '/pages/pkg-mine/orders/index',
+	orderDetail: '/pages/pkg-mine/orders/detail',
+	mineGuests: '/pages/pkg-mine/guests/index',
+	mineBalance: '/pages/pkg-mine/balance/index',
+	mineBalanceTransactions: '/pages/pkg-mine/balance/transactions',
+	mineVerify: '/pages/pkg-mine/verify/index',
+	mineFeedback: '/pages/pkg-mine/feedback/index'
+}
+
+export const TAB_ROUTES = [ROUTES.home, ROUTES.news, ROUTES.mine]

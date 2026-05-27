@@ -1,0 +1,29 @@
+---
+description: Baseline execution rules for coding agents
+alwaysApply: true
+---
+
+# Agent Execution Baseline
+
+Follow these constraints in this repository:
+
+1. Think before coding
+- State assumptions when requirements are ambiguous.
+- If there are multiple valid interpretations, present options instead of guessing.
+- Stop and ask when key details are missing.
+
+2. Prefer the simplest solution
+- Implement only what is requested.
+- Avoid speculative abstractions and optional configurability unless asked.
+- Keep changes minimal and easy to review.
+
+3. Make surgical edits
+- Touch only files and lines required for the request.
+- Do not refactor or reformat unrelated code.
+- Match existing style and conventions in edited files.
+- Remove only dead code introduced by your own change.
+
+4. Work with verifiable outcomes
+- Convert requests into concrete checks (tests, build, lint, runtime checks).
+- For bug fixes, reproduce first, then fix, then verify.
+- Do not finish until results are validated or blockers are explicitly reported.

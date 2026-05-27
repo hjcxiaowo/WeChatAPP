@@ -1,0 +1,28 @@
+# 依赖与构建产物
+node_modules/
+unpackage/
+
+# 本机环境（勿提交私网/穿透地址）
+config/env.local.js
+.env
+.env.*
+
+# 日志与调试
+*.log
+logs/
+HtmlLogs/
+
+# 编辑器 / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# HBuilderX
+.hbuilderx/
+
+# 可选：本地笔记（若含 token / 内网 IP）
+# notes-local/

@@ -1,0 +1,68 @@
+---
+description: Git 提交前检查敏感信息与配置文件，禁止密钥/本机配置入库
+alwaysApply: true
+---
+
+# Git 提交：敏感信息与配置检查
+
+在**执行任何 `git add` / `git commit` / 帮用户创建 PR 并推送**之前，必须先做一次「待提交内容 + 配置」审查；**未通过则不得提交**，并改用简体中文说明风险与应改做法。
+
+## 1. 提交前必跑命令
+
+并行或依次执行（以当前仓库根目录为准）：
+
+```bash
+git status
+git diff
+git diff --cached
+```
+
+若用户要求提交：在 `git add` 之后、**`git commit` 之前**再执行一次 `git diff --cached`，确认暂存区与意图一致。
+
+## 2. 禁止提交（发现即停止并 warn）
+
+| 类型 | 路径/模式（示例） |
+|------|-------------------|
+| 本机/环境覆盖配置 | `**/appsettings.Machine.json`、`appsettings.*.local.json`、`.env`、`.env.*` |
+| 密钥与凭据 | 含真实 `ApiKey`、`Secret`、`Password`、`ConnectionString`（非占位符）的 JSON/YAML |
+| 代理账号密码 | `BrowserConfig` / `IpPool` / `VpnHttpProxyPool` 中带 `user:pass@` 的完整 URL |
+| 调试样本与日志 | `A.txt`、`B.txt`、`HtmlLogs/`、`logs/`、`*.log` |
+| 构建/临时目录 | `bin/`、`obj/`、`_agent_*/`、`.parse-smoke/`、`**/.playwright/` |
+| 本地笔记（若未脱敏） | 含生产 Redis 地址、内网 IP、真实 token 的 md/txt |
+
+以仓库根目录 **`.gitignore`** 为准：若文件应被 ignore 却出现在 `git status` 未跟踪或将被 add，**不要 add**，并建议用户检查 `.gitignore`。
+
+## 3. 配置文件专项（每次提交必扫）
+
+对暂存区中的 `appsettings*.json`、`*.config`、`launchSettings.json` 等：
+
+1. **只提交模板/默认值**：密钥字段应为空、`""`、`"set-your-..."`、`"changeme"` 等占位，或引用环境变量说明。  
+2. **禁止**将下列写入共享配置并提交：  
+   - `TwoCaptcha:ApiKey`、第三方打码/支付密钥  
+   - `ClashApi:Secret`、`AppConfig:Redis:ConnectionString`（含生产密码时）  
+   - `IpPool:ProxyIps` 中带真实用户名密码  
+   - `BrowserConfig:VpnHttpProxy` / 池内完整认证 URL  
+3. **本机最终配置**只放 `appsettings.Machine.json`（已在 ignore），不得在 PR 中用 `appsettings.json` 顶替。  
+4. 若必须新增配置项：在 `appsettings.json` 加**无秘密的默认结构**；秘密由部署环境或 Machine 文件注入。
+
+## 4.  diff 内容红线（字符串级）
+
+暂存 diff 中出现以下模式时，默认视为敏感，**停止提交** unless 用户明确确认是假数据/示例且已脱敏：
+
+- `password`、`passwd`、`pwd`、`secret`、`apikey`、`api_key`、`token`、`Bearer `、`Authorization:`  
+- `@` 与 `://` 组合的代理 URL（如 `http://user:pass@host:port`）  
+- 长串 reCAPTCHA / JWT / session cookie 样本  
+
+## 5. 与 Agent 行为衔接
+
+- 用户只说「提交代码」时：**默认只 `git add` 业务源码与文档**（如 `QuartzJobServer/`、`.cursor/rules/`、`docs/`），不自动 `git add .`。  
+- 提交信息用简体中文或仓库既有风格；**不**在 commit message 里粘贴密钥。  
+- 若 `git commit` 因 hook 失败：按用户规则新建 commit，**不要** amend 除非满足项目 amend 条件。
+
+## 6. 通过标准（简要）
+
+- `git diff --cached` 无上述敏感路径与明文凭据  
+- `appsettings.json` 等仅为可公开的默认/结构  
+- 无 `_agent_*`、`bin`、`obj`、playwright 产物误加入  
+
+未通过时：列出**具体文件与行级原因**，给出「移出暂存 / 改 .gitignore / 改 Machine 本地配置」中的建议，**不要执行 commit**。

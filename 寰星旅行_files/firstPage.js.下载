@@ -1,0 +1,42 @@
+$(function(){
+    /*----------------轮播----------------------*/
+    var index = 0;
+	var liWidth = $('.img-list').width()+33;
+    var len = $(".img-list ul li").length;
+	$(".img-list ul").css("width", liWidth * (len));//左右滚动，即所有li元素都是在同一排向左浮动，所以这里需要计算出外围ul元素的宽度
+	var timer;
+    $(".prev").click(function() {//上一张按钮
+        clearInterval(timer);
+        index -= 1;
+        if (index == -1) {
+            index = len - 1;
+        }
+        showPic(index);
+    });
+    $(".next").click(function() { //下一张按钮
+        clearInterval(timer);
+        index += 1;
+        if (index == len) {
+            index = 0;
+        }
+        showPic(index);
+    });
+    $('.img-list').hover(function() {//定时轮播
+        clearInterval(timer);
+    },function() {
+        timer = setInterval(function() {
+            showPic(index);
+            index++;
+            if (index == len) {
+                index = 0;
+            }
+        },5000);
+    }).trigger("mouseleave");
+    function showPic(index) {	/*显示index图片*/
+        var nowLeft = -index * liWidth;
+        $(".img-list ul").stop(true, false).animate({
+            "left": nowLeft
+        },
+        300);
+    }
+});

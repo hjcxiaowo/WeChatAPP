@@ -1,0 +1,238 @@
+{
+	"pages": [
+		{
+			"path": "pages/home/index",
+			"style": {
+				"navigationBarTitleText": "首页"
+			}
+		},
+		{
+			"path": "pages/news/index",
+			"style": {
+				"navigationBarTitleText": "消息",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/news/detail",
+			"style": {
+				"navigationBarTitleText": "资讯详情"
+			}
+		},
+		{
+			"path": "pages/mine/index",
+			"style": {
+				"navigationBarTitleText": "我的"
+			}
+		},
+		{
+			"path": "pages/auth/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "default"
+			}
+		},
+		{
+			"path": "pages/auth/register",
+			"style": {
+				"navigationBarTitleText": "注册账号"
+			}
+		},
+		{
+			"path": "pages/auth/set-password",
+			"style": {
+				"navigationBarTitleText": "设置密码"
+			}
+		},
+		{
+			"path": "pages/auth/change-password",
+			"style": {
+				"navigationBarTitleText": "修改密码"
+			}
+		},
+		{
+			"path": "pages/legal/user-agreement",
+			"style": {
+				"navigationBarTitleText": "用户协议"
+			}
+		},
+		{
+			"path": "pages/legal/privacy",
+			"style": {
+				"navigationBarTitleText": "隐私政策"
+			}
+		}
+	],
+	"subPackages": [
+		{
+			"root": "pages/hotel",
+			"pages": [
+				{
+					"path": "list",
+					"style": {
+						"navigationBarTitleText": "酒店列表",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "detail",
+					"style": {
+						"navigationBarTitleText": "酒店详情"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/search",
+			"pages": [
+				{
+					"path": "index",
+					"style": {
+						"navigationBarTitleText": "搜索",
+						"navigationBarBackgroundColor": "#e8f4f8"
+					}
+				},
+				{
+					"path": "city",
+					"style": {
+						"navigationBarTitleText": "选择所在地区",
+						"navigationBarBackgroundColor": "#e8f4f8"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/pkg-hotel",
+			"pages": [
+				{
+					"path": "rooms",
+					"style": {
+						"navigationBarTitleText": "选择房型"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/pkg-mine",
+			"pages": [
+				{
+					"path": "orders/index",
+					"style": {
+						"navigationBarTitleText": "我的订单",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "orders/detail",
+					"style": {
+						"navigationBarTitleText": "订单详情"
+					}
+				},
+				{
+					"path": "guests/index",
+					"style": {
+						"navigationBarTitleText": "常用信息"
+					}
+				},
+				{
+					"path": "balance/index",
+					"style": {
+						"navigationBarTitleText": "余额"
+					}
+				},
+				{
+					"path": "balance/transactions",
+					"style": {
+						"navigationBarTitleText": "余额明细",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "verify/index",
+					"style": {
+						"navigationBarTitleText": "实名认证"
+					}
+				},
+				{
+					"path": "feedback/index",
+					"style": {
+						"navigationBarTitleText": "我要反馈"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/booking",
+			"pages": [
+				{
+					"path": "guest",
+					"style": {
+						"navigationBarTitleText": "入住人信息"
+					}
+				},
+				{
+					"path": "contact",
+					"style": {
+						"navigationBarTitleText": "联系人"
+					}
+				},
+				{
+					"path": "payment",
+					"style": {
+						"navigationBarTitleText": "确认支付"
+					}
+				},
+				{
+					"path": "result",
+					"style": {
+						"navigationBarTitleText": "预订结果"
+					}
+				}
+			]
+		}
+	],
+	"preloadRule": {
+		"pages/hotel/detail": {
+			"network": "all",
+			"packages": ["pages/hotel", "pages/pkg-hotel", "pages/booking"]
+		}
+	},
+	"globalStyle": {
+		// #ifdef H5
+		"h5": {
+			"titleNView": false
+		},
+		// #endif
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "寰星旅行全球高端酒店预订",
+		"navigationBarBackgroundColor": "#FFFFFF",
+		"backgroundColor": "#F8F8F8",
+		"enablePullDownRefresh": false
+	},
+	"tabBar": {
+		"color": "#7A7E83",
+		"selectedColor": "#1A3A52",
+		"borderStyle": "black",
+		"backgroundColor": "#FFFFFF",
+		"list": [
+			{
+				"pagePath": "pages/home/index",
+				"iconPath": "static/tabbar/home.png",
+				"selectedIconPath": "static/tabbar/home_active.png",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/news/index",
+				"iconPath": "static/tabbar/message.png",
+				"selectedIconPath": "static/tabbar/message_active.png",
+				"text": "消息"
+			},
+			{
+				"pagePath": "pages/mine/index",
+				"iconPath": "static/tabbar/me.png",
+				"selectedIconPath": "static/tabbar/me_active.png",
+				"text": "我的"
+			}
+		]
+	}
+}

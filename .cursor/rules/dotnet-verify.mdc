@@ -1,0 +1,13 @@
+---
+description: 修改 C# / 项目文件后优先本地构建验证
+globs: "**/*.cs,**/*.csproj,**/*.sln,**/Directory.Build.props"
+alwaysApply: false
+---
+
+# .NET 变更后的验证
+
+编辑 `*.cs`、`*.csproj`、`*.sln` 或相关 MSBuild 配置后，在可行时：
+
+- 在仓库根或解决方案目录执行 `dotnet build`（或项目既有脚本/CI 等价命令）确认能通过编译。
+- 若存在测试项目，在合理范围内运行 `dotnet test`（或文档/脚本规定的测试命令）。
+- 构建失败时：根据错误信息修复或向用户说明阻塞点，不要在未验证时声称「已修好」。
